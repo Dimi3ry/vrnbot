@@ -580,9 +580,10 @@ class BotWorkflowTests(unittest.TestCase):
         self.assertEqual(len(vk.posts), 1)
         self.assertIn("Шишкова", vk.posts[0][0])
         self.assertIn(
-            "📲 Наши каналы:\nTelegram: https://t.me/chestno_vrn\nMAX: https://max.ru/channel_chestno_vrn",
+            "📲 Наши каналы:\nTelegram: https://t.me/chestno_vrn",
             vk.posts[0][0],
         )
+        self.assertNotIn("max.ru", vk.posts[0][0])
         self.assertNotIn("https://vk.ru/chesno_vrn", vk.posts[0][0])
         self.assertEqual(tg.cleared_markups, [(42, 101)])
 
@@ -908,7 +909,6 @@ class BotWorkflowTests(unittest.TestCase):
             storage=self.storage,
             telegram=_FailingTelegram(),
             vk=None,
-            max_client=None,
             card_factory=None,
             clear_alert=lambda _key: None,
             notify_admins=lambda _key, _text: None,
@@ -935,6 +935,18 @@ class BotWorkflowTests(unittest.TestCase):
         status = self.storage.get_publication_status(item)
         self.assertEqual(status["telegram_status"], "sent")
         self.assertEqual(status["telegram_attempt_count"], 2)
+        with self.assertRaises(ValueError):
+            publish_across_platforms(
+                item,
+                settings=self.settings,
+                storage=self.storage,
+                telegram=retry_telegram,
+                vk=None,
+                card_factory=None,
+                clear_alert=lambda _key: None,
+                notify_admins=lambda _key, _text: None,
+                platforms={"max"},
+            )
 
     def test_failed_vk_publication_retries_without_duplicating_telegram(self) -> None:
         item = NewsItem(

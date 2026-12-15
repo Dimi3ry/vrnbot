@@ -10,7 +10,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from voronezh_news_bot.cli import main
-from voronezh_news_bot.config import load_settings, load_sources
+from voronezh_news_bot.config import DEFAULT_SOURCES, load_settings, load_sources
 
 
 class ConfigAndCLITests(unittest.TestCase):
@@ -48,7 +48,7 @@ class ConfigAndCLITests(unittest.TestCase):
                 self.assertFalse(settings.send_images)
                 self.assertFalse(settings.include_source)
                 self.assertFalse(settings.include_timestamp)
-                self.assertTrue(settings.enable_morning_brief)
+                self.assertFalse(settings.enable_morning_brief)
                 self.assertTrue(settings.enable_evening_digest)
                 self.assertTrue(settings.enable_holiday_posts)
                 self.assertTrue(settings.enable_submissions)
@@ -109,12 +109,16 @@ class ConfigAndCLITests(unittest.TestCase):
             loaded = load_sources(src_file)
             self.assertEqual([s.id for s in loaded], ["a", "b"])
 
-    def test_repo_sources_json_includes_expanded_official_and_sport_feeds(self) -> None:
+    def test_repo_sources_json_contains_only_national_feeds(self) -> None:
         loaded = load_sources(Path("sources.json"))
-        ids = {src.id for src in loaded}
-        self.assertTrue({"vk_mchs36", "vk_mvd36", "vk_fakel", "vk_buran"}.issubset(ids))
-        national_ids = {src.id for src in loaded if src.scope == "national"}
-        self.assertTrue({"tass", "ria", "interfax", "rg", "rbc"}.issubset(national_ids))
+        expected_ids = {
+            "tass", "ria", "interfax", "rg", "rbc",
+            "kommersant", "izvestia", "gazeta", "lenta", "vedomosti",
+        }
+        self.assertEqual({src.id for src in loaded}, expected_ids)
+        self.assertTrue(all(src.scope == "national" and src.enabled for src in loaded))
+        self.assertEqual({src.id for src in DEFAULT_SOURCES}, expected_ids)
+        self.assertTrue(all(src.scope == "national" and src.enabled for src in DEFAULT_SOURCES))
 
     def test_cli_dry_run_with_missing_env_returns_zero(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

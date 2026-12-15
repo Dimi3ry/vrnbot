@@ -103,8 +103,8 @@ class TextUtilsTests(unittest.TestCase):
         self.assertNotIn("riavrn.ru", caption)
         self.assertNotIn("Источник:", caption)
         self.assertIn('<a href="https://t.me/chestno_vrn">Telegram</a>', caption)
-        self.assertIn('<a href="https://max.ru/channel_chestno_vrn">MAX</a>', caption)
         self.assertIn('<a href="https://vk.ru/chesno_vrn">ВК</a>', caption)
+        self.assertNotIn("max.ru", caption)
         self.assertNotIn("26.11.2026", caption)
         self.assertNotIn("21:00", caption)
         self.assertIn("&lt;b&gt;новую&lt;/b&gt; выставку &amp; ярмарку", caption)
@@ -206,7 +206,7 @@ class TextUtilsTests(unittest.TestCase):
         self.assertNotIn("Подробнее читайте", vk_post)
         self.assertNotIn("Источник:", vk_post)
         self.assertIn(
-            "📲 Наши каналы:\nTelegram: https://t.me/chestno_vrn\nMAX: https://max.ru/channel_chestno_vrn",
+            "📲 Наши каналы:\nTelegram: https://t.me/chestno_vrn",
             vk_post,
         )
         self.assertNotIn("https://vk.ru/chesno_vrn", vk_post)
@@ -214,7 +214,7 @@ class TextUtilsTests(unittest.TestCase):
             telegram_html_to_vk_text(f"☀️ <b>Доброе утро!</b>\n\n• Пункт 1\n\n{build_social_links_html()}"),
             (
                 "☀️ Доброе утро!\n\n• Пункт 1\n\n"
-                "📲 Наши каналы:\nTelegram: https://t.me/chestno_vrn\nMAX: https://max.ru/channel_chestno_vrn"
+                "📲 Наши каналы:\nTelegram: https://t.me/chestno_vrn"
             ),
         )
 
@@ -513,6 +513,10 @@ class TextUtilsTests(unittest.TestCase):
 
         law_score, _ = score_news_importance(law_title, item_scope="national")
         cb_score, _ = score_news_importance(cb_title, item_scope="national")
+        political_score, _ = score_news_importance(
+            "Госдума внесла законопроект о новых правилах выплат россиянам",
+            item_scope="national",
+        )
         roundup_score, _ = score_news_importance(roundup_title, item_scope="national")
         comment_score, _ = score_news_importance(
             "Депутат рассказал о возможных ответах РФ на решение Эстонии",
@@ -520,6 +524,7 @@ class TextUtilsTests(unittest.TestCase):
         )
         self.assertGreaterEqual(law_score, 5)
         self.assertGreaterEqual(cb_score, 5)
+        self.assertGreater(political_score, cb_score)
         self.assertLess(roundup_score, 5)
         self.assertLess(comment_score, 5)
 

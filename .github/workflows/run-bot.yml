@@ -1,4 +1,4 @@
-name: Run Voronezh News Bot
+name: Run Russia News Bot
 
 on:
   repository_dispatch:
@@ -19,7 +19,7 @@ on:
           - holiday-post
 
 concurrency:
-  group: voronezh-news-bot-runner
+  group: russia-news-bot-runner
   cancel-in-progress: false
 
 permissions:
@@ -99,13 +99,9 @@ jobs:
           VK_DEVICE_ID: ${{ secrets.VK_DEVICE_ID }}
           VK_GROUP_ID: ${{ secrets.VK_GROUP_ID || vars.VK_GROUP_ID || '' }}
           VK_API_VERSION: ${{ vars.VK_API_VERSION || '5.199' }}
-          MAX_BOT_TOKEN: ${{ secrets.MAX_BOT_TOKEN }}
-          MAX_CHAT_ID: ${{ secrets.MAX_CHAT_ID || vars.MAX_CHAT_ID || '' }}
-          MAX_API_BASE: ${{ vars.MAX_API_BASE || 'https://platform-api.max.ru' }}
           SOCIAL_TELEGRAM_URL: ${{ vars.SOCIAL_TELEGRAM_URL || 'https://t.me/chestno_vrn' }}
-          SOCIAL_MAX_URL: ${{ vars.SOCIAL_MAX_URL || 'https://max.ru/channel_chestno_vrn' }}
           SOCIAL_VK_URL: ${{ vars.SOCIAL_VK_URL || 'https://vk.ru/chesno_vrn' }}
-          VORONEZH_SCOPE: ${{ vars.VORONEZH_SCOPE || 'city' }}
+          VORONEZH_SCOPE: ${{ vars.VORONEZH_SCOPE || 'all' }}
           INCLUDE_NATIONAL_NEWS: ${{ vars.INCLUDE_NATIONAL_NEWS || 'true' }}
           NATIONAL_MIN_IMPORTANCE_SCORE: ${{ vars.NATIONAL_MIN_IMPORTANCE_SCORE || '5' }}
           NATIONAL_MAX_AGE_HOURS: ${{ vars.NATIONAL_MAX_AGE_HOURS || '24' }}
@@ -119,7 +115,7 @@ jobs:
           SEND_IMAGES: ${{ vars.SEND_IMAGES || 'true' }}
           INCLUDE_SOURCE: ${{ vars.INCLUDE_SOURCE || 'false' }}
           INCLUDE_TIMESTAMP: ${{ vars.INCLUDE_TIMESTAMP || 'false' }}
-          ENABLE_MORNING_BRIEF: ${{ vars.ENABLE_MORNING_BRIEF || 'true' }}
+          ENABLE_MORNING_BRIEF: ${{ vars.ENABLE_MORNING_BRIEF || 'false' }}
           ENABLE_EVENING_DIGEST: ${{ vars.ENABLE_EVENING_DIGEST || 'true' }}
           ENABLE_HOLIDAY_POSTS: ${{ vars.ENABLE_HOLIDAY_POSTS || 'true' }}
           QUIET_HOURS_START: ${{ vars.QUIET_HOURS_START || '0' }}

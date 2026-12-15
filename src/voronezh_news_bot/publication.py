@@ -1,4 +1,4 @@
-"""Независимая оркестрация публикации новости в Telegram, ВК и MAX."""
+"""Независимая оркестрация публикации новости в Telegram и ВК."""
 
 from __future__ import annotations
 
@@ -7,7 +7,6 @@ import logging
 from collections.abc import Callable
 from typing import Any
 
-from .max_client import MaxClient, MaxError
 from .models import NewsItem, PlatformPublicationResult
 from .storage import NewsStorage
 from .telegram_client import TelegramClient, TelegramError
@@ -23,7 +22,6 @@ def publish_across_platforms(
     storage: NewsStorage,
     telegram: TelegramClient,
     vk: VKClient | None,
-    max_client: MaxClient | None,
     card_factory: Callable[[], bytes | None] | None,
     clear_alert: Callable[[str], None],
     notify_admins: Callable[[str, str], None],
@@ -31,8 +29,8 @@ def publish_across_platforms(
 ) -> PlatformPublicationResult:
     """Публикует новость по каждой платформе независимо и сохраняет её статус."""
     result = PlatformPublicationResult()
-    selected_platforms = platforms or {"telegram", "vk", "max"}
-    unknown_platforms = selected_platforms - {"telegram", "vk", "max"}
+    selected_platforms = platforms or {"telegram", "vk"}
+    unknown_platforms = selected_platforms - {"telegram", "vk"}
     if unknown_platforms:
         raise ValueError(f"Неизвестные платформы публикации: {sorted(unknown_platforms)}")
 
@@ -111,42 +109,6 @@ def publish_across_platforms(
                     f"⚠️ <b>Проблема с публикацией в ВК (код {exc.code})</b>\n\n"
                     f"<code>{html.escape(str(exc)[:260])}</code>\n\n"
                     "Проверьте <code>VK_ACCESS_TOKEN</code> или права токена.",
-                )
-
-    if "max" in selected_platforms and max_client is not None:
-        try:
-            storage.prepare_platform_publication(item, "max")
-            message_id = max_client.publish_news_item(
-                item,
-                send_images=settings.send_images,
-                include_source=settings.include_source,
-                include_timestamp=settings.include_timestamp,
-                tz_name=settings.timezone,
-                card_factory=card_factory,
-                social_links=settings.social_links,
-                brand_badge=settings.enable_photo_watermark,
-            )
-            result.max_posted = True
-            result.max_post_id = str(message_id)
-            storage.record_platform_status(item, "max", posted=True, post_id=message_id)
-            clear_alert("max_auth_err")
-            logger.info(
-                "Опубликовано в MAX [%s]: %s (mid=%s)",
-                item.source_name,
-                item.title,
-                message_id,
-            )
-        except MaxError as exc:
-            error = f"Ошибка отправки в MAX '{item.title}': {exc}"
-            result.errors.append(error)
-            storage.record_platform_status(item, "max", posted=False, error=error)
-            logger.error(error)
-            if exc.code in {401, 403}:
-                notify_admins(
-                    "max_auth_err",
-                    f"⚠️ <b>Проблема с публикацией в MAX (HTTP {exc.code})</b>\n\n"
-                    f"<code>{html.escape(str(exc)[:260])}</code>\n\n"
-                    "Проверьте <code>MAX_BOT_TOKEN</code> и права бота в канале.",
                 )
 
     return result

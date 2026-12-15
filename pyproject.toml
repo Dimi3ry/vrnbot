@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "voronezh-news-bot"
 version = "0.1.0"
-description = "Telegram-бот для автоматической публикации новостей Воронежа из проверенных RSS-лент"
+description = "Telegram-бот для автоматической публикации новостей России из проверенных RSS-лент"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [

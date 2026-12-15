@@ -48,7 +48,6 @@ from .text_utils import (
     telegram_html_to_vk_text,
 )
 from .vk_client import VKClient, VKError
-from .max_client import MaxClient, MaxError
 
 logger = logging.getLogger(__name__)
 
@@ -186,7 +185,6 @@ class VoronezhNewsBot:
         fetcher: RSSFetcher,
         telegram: TelegramClient | None = None,
         vk: VKClient | None = None,
-        max_client: MaxClient | None = None,
     ) -> None:
         self.settings = settings
         self.sources = sources
@@ -194,7 +192,6 @@ class VoronezhNewsBot:
         self.fetcher = fetcher
         self.telegram = telegram
         self.vk = vk
-        self.max = max_client
 
     def _is_stale(self, item: NewsItem, now: datetime, *, max_age_hours: int | None = None) -> bool:
         if item.published_at is None:
@@ -548,7 +545,6 @@ class VoronezhNewsBot:
                 storage=self.storage,
                 telegram=self.telegram,
                 vk=self.vk,
-                max_client=self.max,
                 card_factory=card_factory,
                 clear_alert=self._clear_alert,
                 notify_admins=lambda key, text: self._notify_admins(
@@ -572,8 +568,6 @@ class VoronezhNewsBot:
                 report.posted_items.append(item)
                 if publication.vk_posted:
                     report.vk_posted += 1
-                if publication.max_posted:
-                    report.max_posted += 1
             elif publication.telegram_error_code in {401, 403, 404}:
                 break
 
@@ -596,10 +590,6 @@ class VoronezhNewsBot:
                 if platform == "vk" and self.vk is None:
                     logger.warning("Повтор ВК отложен: клиент ВК не настроен для %s", retry_item.title)
                     continue
-                if platform == "max" and self.max is None:
-                    logger.warning("Повтор MAX отложен: клиент MAX не настроен для %s", retry_item.title)
-                    continue
-
                 retry_card_factory = None
                 if self.settings.enable_branded_cards:
                     retry_local_dt = (retry_item.published_at or now).astimezone(
@@ -616,7 +606,6 @@ class VoronezhNewsBot:
                     storage=self.storage,
                     telegram=self.telegram,
                     vk=self.vk,
-                    max_client=self.max,
                     card_factory=retry_card_factory,
                     clear_alert=self._clear_alert,
                     notify_admins=lambda key, text: self._notify_admins(
@@ -633,8 +622,6 @@ class VoronezhNewsBot:
                     report.posted_items.append(retry_item)
                 elif platform == "vk" and retry_result.vk_posted:
                     report.vk_posted += 1
-                elif platform == "max" and retry_result.max_posted:
-                    report.max_posted += 1
 
             self.storage.mark_initialized()
             self.storage.set_last_poll(self._report_summary(report))
@@ -701,33 +688,6 @@ class VoronezhNewsBot:
                     cooldown_hours=6,
                 )
 
-    def _post_rubric_to_max(
-        self,
-        html_text: str,
-        label: str,
-        *,
-        photo_bytes: bytes | None = None,
-        filename: str = "card.jpg",
-    ) -> None:
-        if self.max is None:
-            return
-        try:
-            if photo_bytes is not None and hasattr(self.max, "send_photo_and_text"):
-                max_mid = self.max.send_photo_and_text(html_text, photo_bytes, filename)
-            else:
-                max_mid = self.max.send_message(html_text)
-            self._clear_alert("max_auth_err")
-            logger.info("%s опубликована в MAX (mid=%s)", label, max_mid)
-        except MaxError as exc:
-            logger.warning("Ошибка отправки в MAX (%s): %s", label, exc)
-            if exc.code in {401, 403}:
-                self._notify_admins(
-                    "max_auth_err",
-                    f"⚠️ <b>Проблема с публикацией в MAX ({html.escape(label)}, HTTP {exc.code})</b>\n\n"
-                    f"<code>{html.escape(str(exc)[:260])}</code>",
-                    cooldown_hours=6,
-                )
-
     def _send_telegram_rubric(
         self,
         text: str,
@@ -786,7 +746,6 @@ class VoronezhNewsBot:
         self.storage.set_state("last_morning_brief_date", today_str)
         logger.info("Опубликована утренняя сводка Воронежа (%s)", today_str)
         self._post_rubric_to_vk(text, "Утренняя сводка", photo_bytes=card_bytes, filename="morning_weather.jpg")
-        self._post_rubric_to_max(text, "Утренняя сводка", photo_bytes=card_bytes, filename="morning_weather.jpg")
         return text
 
     def send_evening_digest(
@@ -832,12 +791,6 @@ class VoronezhNewsBot:
             photo_bytes=card_bytes,
             filename="evening_digest.jpg",
         )
-        self._post_rubric_to_max(
-            text_full,
-            "Вечерний дайджест",
-            photo_bytes=card_bytes,
-            filename="evening_digest.jpg",
-        )
         return text_full
 
     def send_holiday_post(
@@ -865,12 +818,6 @@ class VoronezhNewsBot:
         self.storage.set_state("last_holiday_post_date", today_str)
         logger.info("Опубликовано поздравление с праздником '%s' (%s)", holiday.name, today_str)
         self._post_rubric_to_vk(
-            text,
-            f"Праздник: {holiday.name}",
-            photo_bytes=card_bytes,
-            filename="holiday_card.jpg",
-        )
-        self._post_rubric_to_max(
             text,
             f"Праздник: {holiday.name}",
             photo_bytes=card_bytes,
@@ -925,7 +872,6 @@ class VoronezhNewsBot:
             "seeded_skipped": report.seeded_skipped,
             "posted": report.posted,
             "vk_posted": report.vk_posted,
-            "max_posted": report.max_posted,
             "paused": report.paused,
             "quiet_hours": report.quiet_hours,
         }
@@ -1159,7 +1105,6 @@ class VoronezhNewsBot:
                 pass
 
         self._post_rubric_to_vk(post_html, f"Предложка #{sub_id}", photo_bytes=photo_bytes, filename=filename)
-        self._post_rubric_to_max(post_html, f"Предложка #{sub_id}", photo_bytes=photo_bytes, filename=filename)
         return f"approved:{sub_id}"
 
     def process_pending_updates(self, *, max_batches: int = 5) -> int:

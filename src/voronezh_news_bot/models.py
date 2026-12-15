@@ -66,7 +66,6 @@ class CycleReport:
     seeded_skipped: int = 0
     posted: int = 0
     vk_posted: int = 0
-    max_posted: int = 0
     paused: bool = False
     quiet_hours: bool = False
     errors: list[str] = field(default_factory=list)
@@ -76,14 +75,12 @@ class CycleReport:
 
 @dataclass(slots=True)
 class PlatformPublicationResult:
-    """Результат независимой публикации новости в Telegram, ВК и MAX."""
+    """Результат независимой публикации новости в Telegram и ВК."""
 
     telegram_posted: bool = False
     telegram_message_id: int | None = None
     vk_posted: bool = False
     vk_post_id: str | None = None
-    max_posted: bool = False
-    max_post_id: str | None = None
     telegram_error_code: int | None = None
     telegram_error_description: str = ""
     errors: list[str] = field(default_factory=list)

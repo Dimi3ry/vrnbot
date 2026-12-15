@@ -11,172 +11,6 @@ from .models import FeedSource
 
 DEFAULT_SOURCES: tuple[FeedSource, ...] = (
     FeedSource(
-        id="riavrn",
-        name="РИА «Воронеж»",
-        url="https://riavrn.ru/rss/",
-        enabled=True,
-        default_tag="Воронеж",
-        priority=1,
-    ),
-    FeedSource(
-        id="moe",
-        name="МОЁ! Online",
-        url="https://moe-online.ru/rss",
-        enabled=True,
-        default_tag="Воронеж",
-        priority=2,
-    ),
-    FeedSource(
-        id="vestivrn",
-        name="Вести Воронеж",
-        url="https://vestivrn.ru/rss/",
-        enabled=True,
-        default_tag="Воронеж",
-        priority=3,
-    ),
-    FeedSource(
-        id="gorcom36",
-        name="Горком36",
-        url="https://gorcom36.ru/rss/",
-        enabled=True,
-        default_tag="Воронеж",
-        priority=4,
-    ),
-    FeedSource(
-        id="tvgubernia",
-        name="TV Губерния",
-        url="https://tv-gubernia.ru/feed/",
-        enabled=True,
-        default_tag="Воронеж",
-        priority=5,
-    ),
-    FeedSource(
-        id="abireg",
-        name="Абирег",
-        url="https://abireg.ru/rss/",
-        enabled=True,
-        default_tag="Бизнес",
-        priority=6,
-    ),
-    FeedSource(
-        id="communa",
-        name="Коммуна",
-        url="https://communa.ru/rss/",
-        enabled=True,
-        default_tag="Воронеж",
-        priority=7,
-    ),
-    FeedSource(
-        id="voronezh_merya",
-        name="Мэрия Воронежа",
-        url="https://voronezh-city.gosuslugi.ru/dlya-zhiteley/novosti-i-reportazhi/",
-        enabled=True,
-        default_tag="Воронеж",
-        priority=8,
-        kind="html_gosweb",
-        assume_voronezh=True,
-    ),
-    FeedSource(
-        id="rvk_voronezh",
-        name="РВК-Воронеж",
-        url="https://voronezh.rosvodokanal.ru/pressroom/news/",
-        enabled=False,
-        default_tag="ЖКХ",
-        priority=9,
-        kind="html_rvk",
-        assume_voronezh=True,
-    ),
-    FeedSource(
-        id="rirenergy_voronezh",
-        name="РИР Энерго Воронеж",
-        url="https://voronezh.rirenergy.ru/press/news/",
-        enabled=True,
-        default_tag="ЖКХ",
-        priority=10,
-        kind="html_rirenergy",
-        assume_voronezh=True,
-    ),
-    FeedSource(
-        id="vk_rvk",
-        name="ВК РВК-Воронеж",
-        url="https://vk.com/rvkvoronezh",
-        enabled=True,
-        default_tag="ЖКХ",
-        priority=11,
-        kind="vk_wall",
-        assume_voronezh=True,
-    ),
-    FeedSource(
-        id="vk_merya",
-        name="ВК Мэрия Воронежа",
-        url="https://vk.com/ru_vrn",
-        enabled=True,
-        default_tag="Воронеж",
-        priority=12,
-        kind="vk_wall",
-        assume_voronezh=True,
-    ),
-    FeedSource(
-        id="vk_rir",
-        name="ВК РИР Энерго Воронеж",
-        url="https://vk.com/voronezh_quadra",
-        enabled=True,
-        default_tag="ЖКХ",
-        priority=13,
-        kind="vk_wall",
-        assume_voronezh=True,
-    ),
-    FeedSource(
-        id="vk_vptrans",
-        name="ВК Воронежпассажиртранс",
-        url="https://vk.com/vptrans36",
-        enabled=True,
-        default_tag="Транспорт",
-        priority=14,
-        kind="vk_wall",
-        assume_voronezh=True,
-    ),
-    FeedSource(
-        id="vk_mchs36",
-        name="ВК МЧС Воронежской области",
-        url="https://vk.com/mchs36",
-        enabled=True,
-        default_tag="Происшествия",
-        priority=15,
-        kind="vk_wall",
-        assume_voronezh=False,
-    ),
-    FeedSource(
-        id="vk_mvd36",
-        name="ВК МВД и ГАИ Воронежской области",
-        url="https://vk.com/36mvd",
-        enabled=True,
-        default_tag="Происшествия",
-        priority=16,
-        kind="vk_wall",
-        assume_voronezh=False,
-    ),
-    FeedSource(
-        id="vk_fakel",
-        name="ВК ФК «Факел»",
-        url="https://vk.com/pfcfakel",
-        enabled=True,
-        default_tag="Спорт",
-        priority=17,
-        kind="vk_wall",
-        assume_voronezh=True,
-    ),
-    FeedSource(
-        id="vk_buran",
-        name="ВК ХК «Буран»",
-        url="https://vk.com/hcburan_vrn",
-        enabled=True,
-        default_tag="Спорт",
-        priority=18,
-        kind="vk_wall",
-        assume_voronezh=True,
-    ),
-    FeedSource(
         id="tass",
         name="ТАСС",
         url="https://tass.ru/rss/v2.xml",
@@ -223,6 +57,56 @@ DEFAULT_SOURCES: tuple[FeedSource, ...] = (
         enabled=True,
         default_tag="Россия",
         priority=24,
+        scope="national",
+        assume_voronezh=False,
+    ),
+    FeedSource(
+        id="kommersant",
+        name="Коммерсантъ",
+        url="https://www.kommersant.ru/RSS/news.xml",
+        enabled=True,
+        default_tag="Россия",
+        priority=25,
+        scope="national",
+        assume_voronezh=False,
+    ),
+    FeedSource(
+        id="izvestia",
+        name="Известия",
+        url="https://iz.ru/xml/rss/all.xml",
+        enabled=True,
+        default_tag="Россия",
+        priority=26,
+        scope="national",
+        assume_voronezh=False,
+    ),
+    FeedSource(
+        id="gazeta",
+        name="Газета.Ru",
+        url="https://www.gazeta.ru/export/rss/lenta.xml",
+        enabled=True,
+        default_tag="Россия",
+        priority=27,
+        scope="national",
+        assume_voronezh=False,
+    ),
+    FeedSource(
+        id="lenta",
+        name="Лента.ру",
+        url="https://lenta.ru/rss/news",
+        enabled=True,
+        default_tag="Россия",
+        priority=28,
+        scope="national",
+        assume_voronezh=False,
+    ),
+    FeedSource(
+        id="vedomosti",
+        name="Ведомости",
+        url="https://www.vedomosti.ru/rss/news",
+        enabled=True,
+        default_tag="Россия",
+        priority=29,
         scope="national",
         assume_voronezh=False,
     ),
@@ -343,14 +227,10 @@ class Settings:
     vk_refresh_token: str | None = None
     vk_device_id: str | None = None
     vk_redirect_uri: str = "https://oauth.vk.com/blank.html"
-    max_bot_token: str | None = None
-    max_chat_id: str | None = None
-    max_api_base: str = "https://platform-api.max.ru"
     social_telegram_url: str = "https://t.me/chestno_vrn"
-    social_max_url: str = "https://max.ru/channel_chestno_vrn"
     social_vk_url: str = "https://vk.ru/chesno_vrn"
     poll_interval_seconds: int = 600
-    voronezh_scope: str = "city"
+    voronezh_scope: str = "all"
     include_national_news: bool = True
     national_min_importance_score: int = 5
     national_max_age_hours: int = 24
@@ -369,7 +249,7 @@ class Settings:
     send_images: bool = True
     include_source: bool = False
     include_timestamp: bool = False
-    enable_morning_brief: bool = True
+    enable_morning_brief: bool = False
     enable_evening_digest: bool = True
     enable_holiday_posts: bool = True
     quiet_hours_start: int | None = 0
@@ -385,12 +265,10 @@ class Settings:
 
     @property
     def social_links(self) -> tuple[tuple[str, str], ...]:
-        """Ссылки «Мы в: Telegram • MAX • ВК» для вставки в конец публикаций."""
+        """Ссылки на Telegram и ВКонтакте для вставки в конец публикаций."""
         items: list[tuple[str, str]] = []
         if self.social_telegram_url:
             items.append(("Telegram", self.social_telegram_url))
-        if self.social_max_url:
-            items.append(("MAX", self.social_max_url))
         if self.social_vk_url:
             items.append(("ВК", self.social_vk_url))
         return tuple(items)
@@ -418,7 +296,7 @@ def load_settings(
                 "Не задан TELEGRAM_CHANNEL_ID. Укажите @username канала или его ID (-100...) в файле .env."
             )
 
-    scope = os.environ.get("VORONEZH_SCOPE", "city").strip().lower()
+    scope = os.environ.get("VORONEZH_SCOPE", "all").strip().lower()
     if scope not in VALID_SCOPES:
         raise ValueError(
             f"VORONEZH_SCOPE должен быть одним из {sorted(VALID_SCOPES)}, получено {scope!r}"
@@ -456,19 +334,10 @@ def load_settings(
         vk_device_id=os.environ.get("VK_DEVICE_ID", "").strip() or None,
         vk_redirect_uri=os.environ.get("VK_REDIRECT_URI", "https://oauth.vk.com/blank.html").strip()
         or "https://oauth.vk.com/blank.html",
-        max_bot_token=os.environ.get("MAX_BOT_TOKEN", "").strip() or None,
-        max_chat_id=os.environ.get("MAX_CHAT_ID", "").strip() or None,
-        max_api_base=os.environ.get("MAX_API_BASE", "https://platform-api.max.ru").strip()
-        or "https://platform-api.max.ru",
         social_telegram_url=(
             os.environ["SOCIAL_TELEGRAM_URL"].strip()
             if "SOCIAL_TELEGRAM_URL" in os.environ
             else "https://t.me/chestno_vrn"
-        ),
-        social_max_url=(
-            os.environ["SOCIAL_MAX_URL"].strip()
-            if "SOCIAL_MAX_URL" in os.environ
-            else "https://max.ru/channel_chestno_vrn"
         ),
         social_vk_url=(
             os.environ["SOCIAL_VK_URL"].strip()
@@ -495,7 +364,7 @@ def load_settings(
         send_images=_parse_bool(os.environ.get("SEND_IMAGES"), True),
         include_source=_parse_bool(os.environ.get("INCLUDE_SOURCE"), False),
         include_timestamp=_parse_bool(os.environ.get("INCLUDE_TIMESTAMP"), False),
-        enable_morning_brief=_parse_bool(os.environ.get("ENABLE_MORNING_BRIEF"), True),
+        enable_morning_brief=_parse_bool(os.environ.get("ENABLE_MORNING_BRIEF"), False),
         enable_evening_digest=_parse_bool(os.environ.get("ENABLE_EVENING_DIGEST"), True),
         enable_holiday_posts=_parse_bool(os.environ.get("ENABLE_HOLIDAY_POSTS"), True),
         quiet_hours_start=_parse_optional_hour(

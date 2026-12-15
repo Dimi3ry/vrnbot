@@ -1,171 +1,5 @@
 [
   {
-    "id": "riavrn",
-    "name": "РИА «Воронеж»",
-    "url": "https://riavrn.ru/rss/",
-    "enabled": true,
-    "default_tag": "Воронеж",
-    "priority": 1
-  },
-  {
-    "id": "moe",
-    "name": "МОЁ! Online",
-    "url": "https://moe-online.ru/rss",
-    "enabled": true,
-    "default_tag": "Воронеж",
-    "priority": 2
-  },
-  {
-    "id": "vestivrn",
-    "name": "Вести Воронеж",
-    "url": "https://vestivrn.ru/rss/",
-    "enabled": true,
-    "default_tag": "Воронеж",
-    "priority": 3
-  },
-  {
-    "id": "gorcom36",
-    "name": "Горком36",
-    "url": "https://gorcom36.ru/rss/",
-    "enabled": true,
-    "default_tag": "Воронеж",
-    "priority": 4
-  },
-  {
-    "id": "tvgubernia",
-    "name": "TV Губерния",
-    "url": "https://tv-gubernia.ru/feed/",
-    "enabled": true,
-    "default_tag": "Воронеж",
-    "priority": 5
-  },
-  {
-    "id": "abireg",
-    "name": "Абирег",
-    "url": "https://abireg.ru/rss/",
-    "enabled": true,
-    "default_tag": "Бизнес",
-    "priority": 6
-  },
-  {
-    "id": "communa",
-    "name": "Коммуна",
-    "url": "https://communa.ru/rss/",
-    "enabled": true,
-    "default_tag": "Воронеж",
-    "priority": 7
-  },
-  {
-    "id": "voronezh_merya",
-    "name": "Мэрия Воронежа",
-    "url": "https://voronezh-city.gosuslugi.ru/dlya-zhiteley/novosti-i-reportazhi/",
-    "enabled": true,
-    "default_tag": "Воронеж",
-    "priority": 8,
-    "kind": "html_gosweb",
-    "assume_voronezh": true
-  },
-  {
-    "id": "rvk_voronezh",
-    "name": "РВК-Воронеж",
-    "url": "https://voronezh.rosvodokanal.ru/pressroom/news/",
-    "enabled": false,
-    "default_tag": "ЖКХ",
-    "priority": 9,
-    "kind": "html_rvk",
-    "assume_voronezh": true
-  },
-  {
-    "id": "rirenergy_voronezh",
-    "name": "РИР Энерго Воронеж",
-    "url": "https://voronezh.rirenergy.ru/press/news/",
-    "enabled": true,
-    "default_tag": "ЖКХ",
-    "priority": 10,
-    "kind": "html_rirenergy",
-    "assume_voronezh": true
-  },
-  {
-    "id": "vk_rvk",
-    "name": "ВК РВК-Воронеж",
-    "url": "https://vk.com/rvkvoronezh",
-    "enabled": true,
-    "default_tag": "ЖКХ",
-    "priority": 11,
-    "kind": "vk_wall",
-    "assume_voronezh": true
-  },
-  {
-    "id": "vk_merya",
-    "name": "ВК Мэрия Воронежа",
-    "url": "https://vk.com/ru_vrn",
-    "enabled": true,
-    "default_tag": "Воронеж",
-    "priority": 12,
-    "kind": "vk_wall",
-    "assume_voronezh": true
-  },
-  {
-    "id": "vk_rir",
-    "name": "ВК РИР Энерго Воронеж",
-    "url": "https://vk.com/voronezh_quadra",
-    "enabled": true,
-    "default_tag": "ЖКХ",
-    "priority": 13,
-    "kind": "vk_wall",
-    "assume_voronezh": true
-  },
-  {
-    "id": "vk_vptrans",
-    "name": "ВК Воронежпассажиртранс",
-    "url": "https://vk.com/vptrans36",
-    "enabled": true,
-    "default_tag": "Транспорт",
-    "priority": 14,
-    "kind": "vk_wall",
-    "assume_voronezh": true
-  },
-  {
-    "id": "vk_mchs36",
-    "name": "ВК МЧС Воронежской области",
-    "url": "https://vk.com/mchs36",
-    "enabled": true,
-    "default_tag": "Происшествия",
-    "priority": 15,
-    "kind": "vk_wall",
-    "assume_voronezh": false
-  },
-  {
-    "id": "vk_mvd36",
-    "name": "ВК МВД и ГАИ Воронежской области",
-    "url": "https://vk.com/36mvd",
-    "enabled": true,
-    "default_tag": "Происшествия",
-    "priority": 16,
-    "kind": "vk_wall",
-    "assume_voronezh": false
-  },
-  {
-    "id": "vk_fakel",
-    "name": "ВК ФК «Факел»",
-    "url": "https://vk.com/pfcfakel",
-    "enabled": true,
-    "default_tag": "Спорт",
-    "priority": 17,
-    "kind": "vk_wall",
-    "assume_voronezh": true
-  },
-  {
-    "id": "vk_buran",
-    "name": "ВК ХК «Буран»",
-    "url": "https://vk.com/hcburan_vrn",
-    "enabled": true,
-    "default_tag": "Спорт",
-    "priority": 18,
-    "kind": "vk_wall",
-    "assume_voronezh": true
-  },
-  {
     "id": "tass",
     "name": "ТАСС",
     "url": "https://tass.ru/rss/v2.xml",
@@ -212,6 +46,56 @@
     "enabled": true,
     "default_tag": "Россия",
     "priority": 24,
+    "scope": "national",
+    "assume_voronezh": false
+  },
+  {
+    "id": "kommersant",
+    "name": "Коммерсантъ",
+    "url": "https://www.kommersant.ru/RSS/news.xml",
+    "enabled": true,
+    "default_tag": "Россия",
+    "priority": 25,
+    "scope": "national",
+    "assume_voronezh": false
+  },
+  {
+    "id": "izvestia",
+    "name": "Известия",
+    "url": "https://iz.ru/xml/rss/all.xml",
+    "enabled": true,
+    "default_tag": "Россия",
+    "priority": 26,
+    "scope": "national",
+    "assume_voronezh": false
+  },
+  {
+    "id": "gazeta",
+    "name": "Газета.Ru",
+    "url": "https://www.gazeta.ru/export/rss/lenta.xml",
+    "enabled": true,
+    "default_tag": "Россия",
+    "priority": 27,
+    "scope": "national",
+    "assume_voronezh": false
+  },
+  {
+    "id": "lenta",
+    "name": "Лента.ру",
+    "url": "https://lenta.ru/rss/news",
+    "enabled": true,
+    "default_tag": "Россия",
+    "priority": 28,
+    "scope": "national",
+    "assume_voronezh": false
+  },
+  {
+    "id": "vedomosti",
+    "name": "Ведомости",
+    "url": "https://www.vedomosti.ru/rss/news",
+    "enabled": true,
+    "default_tag": "Россия",
+    "priority": 29,
     "scope": "national",
     "assume_voronezh": false
   }

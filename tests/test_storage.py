@@ -9,7 +9,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from voronezh_news_bot.models import NewsItem
-from voronezh_news_bot.storage import NewsStorage
+from voronezh_news_bot.storage import NewsStorage, _serialize_news_item
 
 
 class StorageTests(unittest.TestCase):
@@ -54,22 +54,51 @@ class StorageTests(unittest.TestCase):
         self.assertEqual(stats["max_posted"], 0)
 
         self.storage.record_platform_status(item, "vk", posted=True, post_id=900)
-        self.storage.record_platform_status(item, "max", posted=False, error="Unauthorized")
         status = self.storage.get_publication_status(item)
         self.assertEqual(status["telegram_posted"], 1)
         self.assertEqual(status["telegram_message_id"], 555)
         self.assertEqual(status["vk_posted"], 1)
         self.assertEqual(status["vk_post_id"], "900")
-        self.assertEqual(status["max_posted"], 0)
-        self.assertEqual(status["max_error"], "Unauthorized")
         self.assertEqual(status["vk_status"], "sent")
-        self.assertEqual(status["max_status"], "pending")
-        self.assertEqual(status["max_attempt_count"], 1)
 
         now = datetime.now(timezone.utc)
         self.assertEqual(self.storage.get_due_platform_publications(now_utc=now + timedelta(seconds=30)), [])
-        due = self.storage.get_due_platform_publications(now_utc=now + timedelta(seconds=61))
-        self.assertEqual([(queued.guid, platform) for queued, platform in due], [("guid-10", "max")])
+
+    def test_pending_legacy_max_retry_is_disabled(self) -> None:
+        item = NewsItem(
+            source_id="tass",
+            source_name="ТАСС",
+            title="Правительство приняло решение",
+            url="https://example.org/news",
+            canonical_url="https://example.org/news",
+            guid="legacy-max",
+            scope="national",
+        )
+        now = datetime.now(timezone.utc)
+        self.storage._conn.execute(
+            """
+            INSERT INTO platform_publications(
+                dedup_key, platform, posted, error, status, attempt_count,
+                next_attempt_at, item_json, updated_at
+            ) VALUES (?, 'max', 0, 'old error', 'pending', 1, ?, ?, ?)
+            """,
+            (
+                item.dedup_key,
+                (now - timedelta(minutes=1)).isoformat(),
+                _serialize_news_item(item),
+                now.isoformat(),
+            ),
+        )
+        self.storage._conn.commit()
+        self.storage.close()
+
+        self.storage = NewsStorage(self.db_path)
+        row = self.storage._conn.execute(
+            "SELECT status, next_attempt_at FROM platform_publications WHERE platform = 'max'"
+        ).fetchone()
+        self.assertEqual(row["status"], "disabled")
+        self.assertIsNone(row["next_attempt_at"])
+        self.assertEqual(self.storage.get_due_platform_publications(now_utc=now), [])
 
     def test_existing_platform_publications_table_is_migrated(self) -> None:
         legacy_path = Path(self.tmpdir.name) / "legacy.db"

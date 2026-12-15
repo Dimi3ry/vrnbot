@@ -174,6 +174,13 @@ class NewsStorage:
                 WHERE item_json = '{}' AND status = 'pending'
                 """
             )
+            self._conn.execute(
+                """
+                UPDATE platform_publications
+                SET status = 'disabled', next_attempt_at = NULL
+                WHERE platform = 'max' AND status = 'pending'
+                """
+            )
             self._conn.commit()
 
     def close(self) -> None:
@@ -395,7 +402,7 @@ class NewsStorage:
         error: str | None = None,
     ) -> None:
         """Обновляет статус конкретной платформы, не влияя на другие."""
-        if platform not in {"telegram", "vk", "max"}:
+        if platform not in {"telegram", "vk"}:
             raise ValueError(f"Неизвестная платформа публикации: {platform}")
         post_id_text = str(post_id).strip() if post_id is not None else None
         error_text = str(error).strip()[:300] if error else None
@@ -469,20 +476,11 @@ class NewsStorage:
                     """,
                     (1 if posted else 0, post_id_text, error_text, item.dedup_key),
                 )
-            else:
-                self._conn.execute(
-                    """
-                    UPDATE seen_items
-                    SET max_posted = ?, max_post_id = COALESCE(?, max_post_id), max_error = ?
-                    WHERE dedup_key = ?
-                    """,
-                    (1 if posted else 0, post_id_text, error_text, item.dedup_key),
-                )
             self._conn.commit()
 
     def prepare_platform_publication(self, item: NewsItem, platform: str) -> None:
         """Persists a retryable attempt before making the external API request."""
-        if platform not in {"telegram", "vk", "max"}:
+        if platform not in {"telegram", "vk"}:
             raise ValueError(f"Неизвестная платформа публикации: {platform}")
         now = datetime.now(timezone.utc)
         with self._lock:
@@ -547,6 +545,7 @@ class NewsStorage:
                 SELECT platform, item_json
                 FROM platform_publications
                 WHERE status = 'pending'
+                  AND platform IN ('telegram', 'vk')
                   AND next_attempt_at IS NOT NULL
                   AND next_attempt_at <= ?
                 ORDER BY next_attempt_at, updated_at
